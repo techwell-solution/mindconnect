@@ -128,17 +128,13 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-
 # Database configuration
 if os.getenv("RENDER"):
     DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": "/var/data/db.sqlite3",
-            "OPTIONS": {
-                "timeout": 20,
-            },
-        }
+        "default": dj_database_url.config(
+            conn_max_age=600,
+            ssl_require=True,
+        )
     }
 else:
     DATABASES = {
